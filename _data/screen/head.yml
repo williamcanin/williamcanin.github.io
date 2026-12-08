@@ -48,6 +48,7 @@ head:
       enable: true
       id: "G-0LB08EBV3L" # tracking id, e.g. "UA-200341029-1"
     apps_script:
-      url: "https://script.google.com/macros/s/AKfycbyZIaBK8c03bK_JwbGd6YKb1WDZ_D0hJCxqAxZkr06U_sL0wmx2T0_2on8NdRV3NW8I/exec"
+      # url: "https://script.google.com/macros/s/AKfycbyZIaBK8c03bK_JwbGd6YKb1WDZ_D0hJCxqAxZkr06U_sL0wmx2T0_2on8NdRV3NW8I/exec"
+      url: "https://script.google.com/macros/s/AKfycbyZzuskhJxqX7pan97XVi-u31uMQuv2rTub_yLHIx0IzPkO14-iRG_wKPovnDffXBTfag/exec"
     recaptcha:
       pubkey: "6Lci194rAAAAAIeSbPaHjMbtf_ShFc44cPAKskY4"
