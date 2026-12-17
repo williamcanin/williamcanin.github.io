@@ -1,0 +1,133 @@
+[{
+      "title"    : "Off Topic: A polarização e a incapacidade de separar as coisas da sociedade",
+      "date"     : "26 Out 2026",
+      "tags"     : "sociedade, reflexão, política, off-topic",
+      "excerpt"  : "O Brasil de 2026 enfrenta um problema que vai muito além das divergências políticas: a dificuldade de pensar de maneira independente, interpretar contextos e respeitar a individualidade alheia",
+      "url"      : "/blog/polarizacao-e-alienacao-no-brasil/"
+    },{
+      "title"    : "Como vender um Brand IP corretamente",
+      "date"     : "20 Abr 2026",
+      "tags"     : "brand, marca, brand IP, logo",
+      "excerpt"  : "A história de quando eu descobri que não tinha criado “um logo” — tinha criado a base de uma empresa",
+      "url"      : "/blog/como-vender-um-brand-ip-corretamente/"
+    },{
+      "title"    : "Gerando de forma segura uma wallet para suas criptomoedas",
+      "date"     : "31 Mar 2026",
+      "tags"     : "seedctl, bitcoin, solana, ethereum, crypto, bip-39",
+      "excerpt"  : "Gerar sua seed universal para suas criptomoedas",
+      "url"      : "/blog/gerando-de-forma-segura-uma-wallet-para-suas-criptomoedas/"
+    },{
+      "title"    : "Nvidia auto-rebuild no Arch Linux com Wayland",
+      "date"     : "31 Mar 2026",
+      "tags"     : "nvidia, archlinux",
+      "excerpt"  : "Faça o auto-rebuild do .run da NVIDIA automaticamente no Arch Linux com esses passos",
+      "url"      : "/blog/nvidia-auto-rebuild-arch-wayland/"
+    },{
+      "title"    : "Downgrade e Congelamento do Arch Linux com Snapshot específico",
+      "date"     : "21 Dez 2025",
+      "tags"     : "nvidia, archlinux",
+      "excerpt"  : "Faça o downgrade e congelamento do Arch Linux para sua máquina antiga",
+      "url"      : "/blog/downgrade-e-congelamento-do-arch-linux/"
+    },{
+      "title"    : "Workflow Completo para Rust no VS Code",
+      "date"     : "03 Nov 2025",
+      "tags"     : "rust, workflow, vscode, dev",
+      "excerpt"  : "Tenha um ambiente de desenvolvimento completo para Rust no seu VS Code",
+      "url"      : "/blog/workflow-completo-para-rust-no-vs-code/"
+    },{
+      "title"    : "Fazendo zero fill em HDD/SSD com Linux",
+      "date"     : "29 Out 2025",
+      "tags"     : "zerofill, linux, dd, badblocks",
+      "excerpt"  : "Aprenda a fazer zero fill em seus HDD ou SSD usando Linux",
+      "url"      : "/blog/fazendo-zero-fill-em-hdd-ssd-com-linux/"
+    },{
+      "title"    : "Implementando uma classe em Python para criar logs",
+      "date"     : "26 Jun 2021",
+      "tags"     : "python, logs, code",
+      "excerpt"  : "Como criar logs utilizando Python? Talvez foi isso que você procurou na internet, e se está lendo, talvez você possa ter encontrado o que pesquisou",
+      "url"      : "/blog/implementando-uma-classe-em-python-para-criar-logs/"
+    },{
+      "title"    : "Video - Criando módulo para colorir print e input no Python",
+      "date"     : "11 Dez 2019",
+      "tags"     : "python, video",
+      "excerpt"  : "Aprenda a criar um módulo para color as funções print e input no Python de forma nativa utilizando Ansi Code.",
+      "url"      : "/blog/criando-modulo-para-colorir-print-e-input-no-python/"
+    },{
+      "title"    : "Video - Manipulando arquivo JSON com Python.",
+      "date"     : "02 Set 2019",
+      "tags"     : "python, json, video",
+      "excerpt"  : "Esse post incluíra uma série de vídeos falando como manipular arquivo JSON com Python.",
+      "url"      : "/blog/manipulando-arquivo-json-com-python/"
+    },{
+      "title"    : "Corrigindo erro de chaves no Arch Linux",
+      "date"     : "07 Mar 2019",
+      "tags"     : "archlinux, keys",
+      "excerpt"  : "Você já deve ter se deparado com problemas de chaves públicas ao instalar um pacote no Arch Linux, certo? Pois esse post de dica rápida pode ajudar a você a resolver isso.",
+      "url"      : "/blog/corrigindo-erro-de-chaves-no-archlinux/"
+    },{
+      "title"    : "Transações no banco de dados através do Shell script",
+      "date"     : "28 Ago 2018",
+      "tags"     : "shell, postgresql, mysql, plsql",
+      "excerpt"  : "O Shell Script não é só uma linguagem para fazer automatização de tarefas no seu S.O, é muito mais!",
+      "url"      : "/blog/transacoes-no-banco-de-dados-atraves-do-shellscript/"
+    },{
+      "title"    : "Criptografando a partição HOME no Linux",
+      "date"     : "16 Out 2017",
+      "tags"     : "crypt, linux, security",
+      "excerpt"  : "Que tal esconder suas coisinhas da /home de possíveis pessoas \"espertas\"? Siga em frente neste post e descubra.",
+      "url"      : "/blog/criptografando-a-particao-home-no-linux/"
+    },{
+      "title"    : "Carregando Javascripts para diferentes posts e pages no Jekyll",
+      "date"     : "09 Out 2017",
+      "tags"     : "jekyll, javascripts, liquid",
+      "excerpt"  : "Será que seu projeto em Jekyll está carregados códigos desnecessário? Esse post te ensinará como otimizar o carregamento de javascripts no projeto.",
+      "url"      : "/blog/carregando-javascripts-para-diferentes-posts-e-pages-no-jekyll/"
+    },{
+      "title"    : "Instalando Arch Linux com criptografia LUKS e LVM",
+      "date"     : "27 Abr 2017",
+      "tags"     : "archlinux, encryption, criptografia, luks, lvm",
+      "excerpt"  : "Este post, irá lhe informar como ter uma segurança forte para proteção do seu S.O Arch Linux. Iae, quer estar protegido?!",
+      "url"      : "/blog/instalando-archlinux-com-criptografia-luks-e-lvm/"
+    },{
+      "title"    : "Linux: Compilando e instalando o kernel em modo tradicional",
+      "date"     : "23 Ago 2015",
+      "tags"     : "kernel, linux, compile",
+      "excerpt"  : "Quando um usuário Linux já está em um nível de usabilidade Linux a tempos, algo que ele procura saber, é como compilar um kernel, e esse post falará exatamente sobre isso, mas uma compilação sem usar ",
+      "url"      : "/blog/linux-compilando-e-instalando-o-kernel-em-modo-tradicional/"
+    },{
+      "title"    : "Linux Boot: A start job is running for dev-disk-by",
+      "date"     : "26 Jul 2015",
+      "tags"     : "boot, swap, linux",
+      "excerpt"  : "Esperar hoje em dia não uma tarefa que agrada as pessoas, ainda mais se tratando de software.",
+      "url"      : "/blog/linux-boot-a-start-job-is-running-for-dev-disk-by/"
+    },{
+      "title"    : "Compilando e configurando Squid",
+      "date"     : "14 Mai 2015",
+      "tags"     : "squid, proxy, linux, server",
+      "excerpt"  : "Quer aprender Proxy Squid? Essa postagem irá te dar uma noção de como configurar o Squid em modo Intercept e bloquear palavras e urls através do mesmo em uma navegação web.",
+      "url"      : "/blog/compilando-e-configurando-squid-transparent/"
+    },{
+      "title"    : "Arquivos de execução no Linux",
+      "date"     : "29 Abr 2015",
+      "tags"     : "linux, shell, script",
+      "excerpt"  : "Essa postagem você irá entender melhor como são os arquivos executáveis no Linux, como se cria um com código aberto ou fechado, como dar permissão no Linux para um executável ter a permissão de execuç",
+      "url"      : "/blog/arquivos-de-execucao-no-linux/"
+    },{
+      "title"    : "Criando pendrive bootavel no Linux com dd",
+      "date"     : "21 Abr 2015",
+      "tags"     : "dd, linux, iso, pendrive",
+      "excerpt"  : "Não há nada mais precário que ficar comprando CD/DVD para gravar uma distribuição Linux, ou aquele outro sistema operacial no qual necessita de boot. Vamos aprenda a fazer isso no Linux com um comando",
+      "url"      : "/blog/criando-pendrive-bootavel-no-linux-com-dd/"
+    },{
+      "title"    : "Transações com procedures no MySQL e Herança",
+      "date"     : "03 Mar 2015",
+      "tags"     : "database, mysql, procedure, trigger, plsql",
+      "excerpt"  : "Chega de ficar apenas aprendendo 'create table' no banco de dados MySQL, aprenda como se criar Procedures, View e Trigger e comunicação entre as mesmas nessa postagem.",
+      "url"      : "/blog/transacoes-com-procedures-no-mysql-e-heranca/"
+    },{
+      "title"    : "Erro de inicialização no Eclipse",
+      "date"     : "23 Fev 2015",
+      "tags"     : "eclipse, linux",
+      "excerpt"  : "Eclipse Luna - Erro de inicialização no Linux",
+      "url"      : "/blog/erro-de-inicializacao-eclipse-no-linux/"
+    }]

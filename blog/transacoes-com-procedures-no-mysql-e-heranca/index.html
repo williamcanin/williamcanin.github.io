@@ -1,0 +1,245 @@
+<!DOCTYPE html><html id="top" lang="pt-BR" data-theme="light" data-theme-default="auto"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>Transações com procedures no MySQL e Herança | William C. Canin</title><meta name="description" content="Chega de ficar apenas aprendendo 'create table' no banco de dados MySQL, aprenda como se criar
+Procedures, View e Trigger e comunicação entre as mesmas nessa..."><meta name="author" content="William C. Canin"><meta property="og:title" content="Transações com procedures no MySQL e Herança"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US"><meta property="og:description" content="Chega de ficar apenas aprendendo 'create table' no banco de dados MySQL, aprenda como se criar
+Procedures, View e Trigger e comunicação entre as mesmas nessa..."><link rel="canonical" href="https://williamcanin.orbitbits.com/blog/transacoes-com-procedures-no-mysql-e-heranca/"><meta property="og:url" content="https://williamcanin.orbitbits.com/blog/transacoes-com-procedures-no-mysql-e-heranca/"><link rel="alternate" hreflang="pt-BR" href="https://williamcanin.orbitbits.com/blog/transacoes-com-procedures-no-mysql-e-heranca/"><link rel="alternate" hreflang="en-US" href="https://williamcanin.orbitbits.com/en-us/blog/transactions-with-mysql-procedures-and-inheritance/"><link rel="alternate" hreflang="x-default" href="https://williamcanin.orbitbits.com/blog/transacoes-com-procedures-no-mysql-e-heranca/"><meta property="og:site_name" content="William C. Canin"><meta property="og:type" content="article"><meta property="article:published_time" content="2015-03-03T04:02:32.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Transações com procedures no MySQL e Herança"><meta name="robots" content="index, follow"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","datePublished":"2015-03-03T04:02:32.000Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://williamcanin.orbitbits.com/blog/transacoes-com-procedures-no-mysql-e-heranca/"},"author":{"@type":"Person","name":"William C. Canin"},"description":"Chega de ficar apenas aprendendo 'create table' no banco de dados MySQL, aprenda como se criar\nProcedures, View e Trigger e comunicação entre as mesmas nessa...","headline":"Transações com procedures no MySQL e Herança","name":"William C. Canin","url":"https://williamcanin.orbitbits.com/blog/transacoes-com-procedures-no-mysql-e-heranca/"}</script><script src="/assets/js/no_inframe.js"></script><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.google.com https://media0.giphy.com https://media4.giphy.com https://media.giphy.com https://github.githubassets.com https://www.google-analytics.com https://www.googletagmanager.com; script-src 'self' https://www.google.com https://www.gstatic.com https://cdnjs.cloudflare.com https://giscus.app https://disqus.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://giscus.app https://disqus.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; connect-src 'self' https://www.google.com https://api.github.com https://script.google.com https://script.googleusercontent.com https://script.google.com https://script.googleusercontent.com https://www.google.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.dailymotion.com https://geo.dailymotion.com https://giscus.app https://disqus.com https://www.google.com https://recaptcha.google.com; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self';"><link rel="icon" type="image/png" href="/assets/images/favicon.png"><link rel="apple-touch-icon" href="/assets/images/favicon.png"><meta name="google-site-verification" content="aL5Xr9VBiPa_Udck8QdFsge261DRA4Pn09M51boQHBA"><link rel="stylesheet" href="/assets/vendors/bootstrap-5.2.3/css/bootstrap.min.css"><script src="/assets/js/theme_load.js"></script><link rel="stylesheet" href="/assets/css/style.css"><style>:root[data-theme="light"]{--primary-color:#9D272A}:root[data-theme="dark"]{--primary-color:#C2AE91}</style><link rel="alternate" type="application/atom+xml" title="William C. Canin" href="/feed.xml"><script src="/assets/js/analytics_loader.js" data-items="[{&quot;src&quot;:&quot;/assets/js/analytics.js&quot;,&quot;attrs&quot;:{&quot;data-id&quot;:&quot;G-0LB08EBV3L&quot;,&quot;data-domain&quot;:&quot;williamcanin.orbitbits.com&quot;}}]"></script></head> <body data-toc-title="Índice" data-layout="blog/post" data-terminal-enabled="true" data-copy-label="Copiar" style="--site-font:&quot;IBM Plex Mono&quot;, &quot;DejaVu Sans Mono&quot;, Consolas, monospace;--site-font-size:16px;letter-spacing:normal;user-select:text"> <a class="skip-link" href="#main-content">Ir para o conteúdo</a> <svg width="0" height="0" aria-hidden="true" class="position-absolute"> <defs> <clipPath id="avatar-hexagon-clip" clipPathUnits="objectBoundingBox"> <path d="M .43 .017 Q .5 -.017 .57 .017 L .936 .21 Q 1 .245 1 .307 V .693 Q 1 .755 .936 .79 L .57 .983 Q .5 1.017 .43 .983 L .064 .79 Q 0 .755 0 .693 V .307 Q 0 .245 .064 .21 Z"></path> </clipPath> </defs> </svg> <div class="modal fade" id="avatarModal" tabindex="-1" aria-label="Avatar" aria-hidden="true"> <div class="modal-dialog modal-dialog-centered"> <div class="modal-content bg-transparent border-0 shadow-none"> <div class="modal-body d-flex justify-content-center"> <img id="modalAvatar" decoding="async" class="avatar-img avatar-hexagon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""> </div> </div> </div> </div> <header class="navigation wrap" style="--wrap-width: 920px"> <div class="topline"> <span>[ <a href="/">/home</a> ] ~/blog/transacoes-com-procedures-no-mysql-e-heranca/</span> <div class="preferences"> <nav class="lang-switch" aria-label="Idioma"> <details> <summary class="text-link" aria-label="Idioma: português (Brasil)">[ PT-BR ]</summary> <ul class="lang-switch__list"> <li><span class="lang-switch__current" lang="pt-BR" aria-current="true">português (Brasil)</span></li><li><a href="/en-us/blog/transactions-with-mysql-procedures-and-inheritance/" lang="en-US" hreflang="en-US">American English</a></li> </ul> </details> </nav> <span aria-hidden="true">·</span> <button type="button" id="toggle-theme" class="theme-toggle text-link" aria-label="Alternar entre tema claro/escuro" aria-pressed="false"><span class="theme-target-dark">[ blackout ]</span><span class="theme-target-light">[ flashbang ]</span></button> </div> </div> <div class="masthead"> <div class="avatar-wrapper site-mark site-mark--hexagon"> <div class="avatar-flipper light-theme can-flip"> <div class="avatar-card"> <div class="avatar-front"> <picture><source type="image/avif" srcset="/assets/images/avatars/light.avif"><source type="image/webp" srcset="/assets/images/avatars/light.webp"><img id="avatarImgLight" decoding="async" class="avatar-img avatar-hexagon" src="/assets/images/avatars/light.png" alt="William C. Canin"></picture> </div> <div class="avatar-back"> <picture><source type="image/avif" srcset="/assets/images/avatars/back.avif"><source type="image/webp" srcset="/assets/images/avatars/back.webp"><img class="avatar-img avatar-hexagon" src="/assets/images/avatars/back.png" loading="lazy" decoding="async" alt=""></picture> </div> </div> </div><div class="avatar-flipper dark-theme can-flip"> <div class="avatar-card"> <div class="avatar-front"> <picture><source type="image/avif" srcset="/assets/images/avatars/dark.avif"><source type="image/webp" srcset="/assets/images/avatars/dark.webp"><img id="avatarImgDark" decoding="async" class="avatar-img avatar-hexagon" src="/assets/images/avatars/dark.png" alt="William C. Canin"></picture> </div> <div class="avatar-back"> <picture><source type="image/avif" srcset="/assets/images/avatars/back.avif"><source type="image/webp" srcset="/assets/images/avatars/back.webp"><img class="avatar-img avatar-hexagon" src="/assets/images/avatars/back.png" loading="lazy" decoding="async" alt=""></picture> </div> </div> </div> </div> <div> <div class="title">Olá, sou William!</div> <p class="description">Entre hacking, bem-estar digital e Linux.</p> </div> <div class="social-icons social-icons--navbar"> <a href="https://github.com/williamcanin" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer"> <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"> <path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"></path> </svg> </a><a href="https://gitlab.com/williamcanin" title="GitLab" aria-label="GitLab" target="_blank" rel="noopener noreferrer"> <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"> <path d="M504 204.6l-.7-1.8-69.7-181.8c-1.4-3.6-3.9-6.6-7.2-8.6-2.4-1.6-5.1-2.5-8-2.8s-5.7 .1-8.4 1.1-5.1 2.7-7.1 4.8c-1.9 2.1-3.3 4.7-4.1 7.4l-47 144-190.5 0-47.1-144c-.8-2.8-2.2-5.3-4.1-7.4-2-2.1-4.4-3.7-7.1-4.8-2.6-1-5.5-1.4-8.4-1.1s-5.6 1.2-8 2.8c-3.2 2-5.8 5.1-7.2 8.6L9.8 202.8 9 204.6c-10 26.2-11.3 55-3.5 82 7.7 26.9 24 50.7 46.4 67.6l.3 .2 .6 .4 106 79.5c38.5 29.1 66.7 50.3 84.6 63.9 3.7 1.9 8.3 4.3 13 4.3s9.3-2.4 13-4.3c17.9-13.5 46.1-34.9 84.6-63.9l106.7-79.9 .3-.3c22.4-16.9 38.7-40.6 45.6-67.5 8.6-27 7.4-55.8-2.6-82z"></path> </svg> </a><a href="https://williamcanin.bsky.social" title="Bluesky" aria-label="Bluesky" target="_blank" rel="noopener noreferrer"> <svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" focusable="false"> <path d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3 3.4 .4 6.7 .9 10 1.3zM288 227.1C261.9 176.4 190.9 81.9 124.9 35.3 61.6-9.4 37.5-1.7 21.6 5.5 3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7 3.3-.5 6.6-.9 10-1.4-3.3 .5-6.6 1-10 1.4-93.9 14-177.3 48.2-67.9 169.9 120.3 124.6 164.8-26.7 187.7-103.4 22.9 76.7 49.2 222.5 185.6 103.4 102.4-103.4 28.1-156-65.8-169.9-3.3-.4-6.7-.8-10-1.3 3.4 .4 6.7 .9 10 1.3 64.1 7.1 133.6-15.1 153.2-80.7 5.9-19.9 15-138.9 15-155.5s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8-66.1 46.6-137.1 141.1-163.2 191.8z"></path> </svg> </a><a href="https://youtube.com/@WilliamCanin" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener noreferrer"> <svg viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" focusable="false"> <path d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"></path> </svg> </a> </div> </div> <nav class="menu" role="navigation" aria-label="Menu principal"> <span class="menu-prefix">menu »</span> <span class="menu-wrap-link"><a class="menu-active" href="/blog/">weblog</a></span> <span class="menu-wrap-link"><a href="/projects/">projetos</a></span><span class="menu-wrap-link"><a href="/books/">livros</a></span><span class="menu-wrap-link"><a href="/about/">sobre</a></span><span class="menu-wrap-link"><a href="/contact/">contato</a></span><span class="menu-wrap-link"><a href="/curriculum/">currículo</a></span><span class="menu-wrap-link"><a href="/donate/">doar</a></span> <span class="menu-wrap-link"><a href="/pub/" target="_blank" rel="noopener noreferrer">pub</a></span> </nav> </header> <div class="default wrap" style="--wrap-width:920px"> <main class="content" id="main-content" tabindex="-1"> <div class="weblog-navigation"> <div class="list-header"> <div>/weblog</div> <p>Minhas reflexões e habilidades na publicação de conteúdos</p> </div> <nav class="subnav" aria-label="weblog"> <a id="blog-search__btn" href="/blog/?search=open">pesquisar</a> <a href="/blog/tags/">tags</a> <a href="/blog/archive/">arquivos</a><a href="/blog/categories/">categorias</a> <a href="/feed.xml" target="_blank" rel="noopener">feed</a> </nav> </div> <div id="weblog-content" data-view="blog/post" tabindex="-1"> <article id="post" class="post background_focus" itemscope="" itemtype="http://schema.org/BlogPosting"> <div class="row"> <header class="post-header"> <h1 class="post-title p-name" itemprop="name headline"><span class="post-title__mark" aria-hidden="true">»</span><span>Transações com procedures no MySQL e Herança</span></h1> <div class="post-meta"> <div class="post-meta__item"> <span class="post-meta__label">Publicado em</span> <time class="post-meta__value dt-published" datetime="2015-03-03T04:02:32.000Z" itemprop="datePublished">03 Mar 2015</time> </div> <div class="post-meta__item" itemprop="author" itemscope="" itemtype="http://schema.org/Person"> <span class="post-meta__label">Publicado por</span> <span class="post-meta__value p-author h-card" itemprop="name">William C. Canin</span> </div> <div class="post-reading_time">[&nbsp;Leia este post em aproximadamente 11 minutos&nbsp;]</div> </div> </header> <div class="post-content e-content markdown-content" itemprop="articleBody"><h1 id="introducao">Introdução</h1> <p>Chega de ficar apenas aprendendo 'create table' no banco de dados MySQL, aprenda como se criar Procedures, View e Trigger e comunicação entre as mesmas nessa postagem.</p> <p>Quando se cria uma aplicação que se necessita de uma comunicação com bando de dados, seja ela de qual linguagem de programação for, o acesso entre "Aplicação Banco" sempre é um dos principais fatores para uma boa otimização, ganha tempo e velocidade de processos. A maioria da estrutura e performasse de uma aplicação, está na própria aplicação, mas isso não quer dizer que você não possa melhorar o desempenho realizando boas praticas de código no seu banco de dados. Você consegue fazer várias tarefas que poderiam ser feitas na aplicação, apenas com códigos PL/SQL.</p> <p>Neste post, será passado como se deve realizar transações no seu banco de dados utilizando as famosas PROCEDURES do <a href="http://dev.mysql.com/" target="_blank" rel="noopener noreferrer">MySQL</a>, que é um dos mais conceituados banco de dados.</p> <p>Para começar, utilize o script SQL abaixo com a opção de criar um <code>database</code> e uma <code>tabela</code> de Clientes no MySQL.</p> <blockquote> <h3 id="criando-database-e-tables">Criando: Database e Tables</h3> </blockquote> <figure class="highlight language-sql"><pre><code>DELIMITER $$
+
+<span class="k">DROP</span> DATABASE IF <span class="k">EXISTS</span> `TRANSACTIONS` $$
+
+<span class="k">CREATE</span> DATABASE `TRANSACTIONS` $$
+
+USE `TRANSACTIONS` $$
+
+<span class="k">DROP</span> <span class="k">TABLE</span> IF <span class="k">EXISTS</span> `Clientes`$$
+
+<span class="k">CREATE TABLE</span> `Clientes` (
+  `codCliente` <span class="kt">int</span>(<span class="m">11</span>) <span class="k">NOT NULL</span> AUTO_INCREMENT,
+  `Nome` <span class="kt">varchar</span>(<span class="m">100</span>) <span class="k">NOT NULL</span>,
+  `Endereco` <span class="kt">varchar</span>(<span class="m">100</span>) <span class="k">NOT NULL</span>,
+  <span class="k">PRIMARY KEY</span> (`codCliente`)
+)$$
+
+<span class="k">DROP</span> <span class="k">TABLE</span> IF <span class="k">EXISTS</span> `Cliente_Fisico` $$
+
+<span class="k">CREATE TABLE</span> `Cliente_Fisico` (
+  `codFisico` <span class="kt">int</span>(<span class="m">11</span>) <span class="k">NOT NULL</span> AUTO_INCREMENT,
+  `idClienteF` <span class="kt">int</span>(<span class="m">11</span>) <span class="k">NOT NULL</span>,
+  `CPF` <span class="kt">varchar</span>(<span class="m">20</span>) <span class="k">NOT NULL</span>,
+  <span class="k">PRIMARY KEY</span> (`codFisico`),
+  KEY `idClienteF` (`idClienteF`),
+  <span class="k">FOREIGN KEY</span> (`idClienteF`) <span class="k">REFERENCES</span> `Clientes` (`codCliente`)
+)$$
+
+<span class="k">DROP</span> <span class="k">TABLE</span> IF <span class="k">EXISTS</span> `Cliente_Juridico` $$
+
+<span class="k">CREATE TABLE</span> `Cliente_Juridico` (
+  `codJuridico` <span class="kt">int</span>(<span class="m">11</span>) <span class="k">NOT NULL</span> AUTO_INCREMENT,
+  `idClienteJ` <span class="kt">int</span>(<span class="m">11</span>) <span class="k">NOT NULL</span>,
+  `CNPJ` <span class="kt">varchar</span>(<span class="m">20</span>) <span class="k">NOT NULL</span>,
+  <span class="k">PRIMARY KEY</span> (`codJuridico`),
+  KEY `idClienteJ` (`idClienteJ`),
+ <span class="k">FOREIGN KEY</span> (`idClienteJ`) <span class="k">REFERENCES</span> `Clientes` (`codCliente`)
+) $$</code></pre></figure><p>Como podem perceber a tabela de <code>Clientes</code> é uma tabela pai das tabelas <code>Cliente_Fisico</code> e <code>Cliente_Juridico</code>, ou seja, uma <strong>Herança</strong>.</p> <p>Com a herança de tabelas criada, vamos criar uma <strong>VIEW</strong> para realizar o READ do <strong>CRUD</strong>, pois temos uma herança de tabelas e precisa-se fazer um <strong>JOIN</strong> dos registros de Cliente com Cliente Físico e Cliente Jurídico para listar todos os registros de nosso database.</p> <blockquote> <h3 id="criando-view-de-clientes">Criando: View de Clientes</h3> </blockquote> <figure class="highlight language-sql"><pre><code>DELIMITER $$
+<span class="k">DROP</span> <span class="k">VIEW</span> IF <span class="k">EXISTS</span> `View_Cliente_Fisico_Juridico` $$
+<span class="k">CREATE</span> <span class="k">VIEW</span> `View_Cliente_Fisico_Juridico` <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="n">*</span> <span class="k">FROM</span> `Clientes` `C`
+<span class="k">LEFT</span> <span class="k">JOIN</span> `Cliente_Fisico` `F` <span class="k">ON</span> (`C`.`codCliente` <span class="n">=</span> `F`.`idClienteF`)
+<span class="k">LEFT</span> <span class="k">JOIN</span> `Cliente_Juridico` `J` <span class="k">ON</span> (`C`.`codCliente` <span class="n">=</span> `J`.`idClienteJ`)
+$$</code></pre></figure><p>Também precisa-se criar um <strong>TRIGGER</strong> (gatilho) com a função de deletar a herança de um determinado registro. Por exemplo: A tabela Cliente contem os registros padrão de um cliente, mas que pertence aos clientes físicos e clientes jurídicos também, então para realizar uma exclusão de um cliente, temos que remover os registros da tabela herdada (Cliente Físico e Jurídico) e posteriormente da tabela <code>Clientes</code>, dependendo de qual registro irá ser excluído.</p> <blockquote> <h3 id="criando-trigger">Criando: Trigger</h3> </blockquote> <figure class="highlight language-sql"><pre><code>DELIMITER $$
+<span class="k">DROP</span> <span class="k">TRIGGER</span> IF <span class="k">EXISTS</span> `TRG_HERANCA_CLIENTE` $$
+<span class="k">CREATE</span>
+<span class="k">TRIGGER</span> `Trg_Delete_Cliente_Fisico_Juridico`
+BEFORE <span class="k">DELETE</span> <span class="k">ON</span> `Clientes`
+<span class="k">FOR</span> <span class="k">EACH</span> <span class="kt">ROW</span>
+<span class="k">BEGIN</span>
+<span class="k">DELETE</span> <span class="k">FROM</span> Cliente_Fisico <span class="k">WHERE</span> idClienteF <span class="n">=</span> OLD.codCliente;
+<span class="k">DELETE</span> <span class="k">FROM</span> Cliente_Juridico <span class="k">WHERE</span> idClienteJ <span class="n">=</span> OLD.codCliente;
+<span class="k">END</span>$$</code></pre></figure><p>Como podem ver, nessa TRIGGER, irá remover os dos da tabela <code>Clientes</code>, <code>Cliente Físico</code> e <code>Cliente Jurídico</code> atraves das chaves estrangeiras. Exclui os "filhos" para depois excluir o "pai" de nossa herança.</p> <p>Com a toda estrutura de <code>TABLES</code>, <code>VIEW</code> e <code>TRIGGER</code> criadas, vem a parte mais esperada (tan tan tan taaann), vamos criar a nossa "linda e bonita" procedure de transações, que será responsável por fazer todas as criações, leituras, alterações e remoções de registros, ou seja, uma procedure com capacidade de relizar o CRUD (Create, Read, Update e Delete) no banco de dados.</p> <blockquote> <h3 id="criando-procedure">Criando: Procedure</h3> </blockquote> <figure class="highlight language-sql"><pre><code><span class="k">DROP</span> <span class="k">PROCEDURE</span> IF <span class="k">EXISTS</span> `TRANSACTION_CLIENTS` $$
+
+<span class="k">CREATE</span> <span class="k">PROCEDURE</span> `TRANSACTION_CLIENTS`(
+
+`<span class="nv">@OPERACAO</span>` <span class="kt">VARCHAR</span>(<span class="m">20</span>),
+`<span class="nv">@TABELA</span>` <span class="kt">VARCHAR</span>(<span class="m">50</span>),
+
+<span class="k">IN</span> `<span class="nv">@codCliente</span>` <span class="kt">INT</span> ,
+<span class="k">IN</span> `<span class="nv">@Nome</span>` <span class="kt">VARCHAR</span>(<span class="m">100</span>),
+<span class="k">IN</span> `<span class="nv">@Endereco</span>` <span class="kt">VARCHAR</span>(<span class="m">100</span>),
+
+<span class="k">IN</span> `<span class="nv">@codFisico</span>` <span class="kt">INT</span>,
+<span class="k">IN</span> `<span class="nv">@idCliF</span>` <span class="kt">INT</span>,
+<span class="k">IN</span> `<span class="nv">@CPF</span>` <span class="kt">VARCHAR</span>(<span class="m">20</span>),
+
+<span class="k">IN</span> `<span class="nv">@codJuridico</span>` <span class="kt">INT</span>,
+<span class="k">IN</span> `<span class="nv">@idCliJ</span>` <span class="kt">INT</span>,
+<span class="k">IN</span> `<span class="nv">@CNPJ</span>` <span class="kt">VARCHAR</span>(<span class="m">20</span>)
+
+
+)
+ <span class="k">BEGIN</span>
+
+<span class="c">-- OPERAÇÕES DECLARADAS</span>
+<span class="k">DECLARE</span> `OP1` <span class="kt">VARCHAR</span>(<span class="m">50</span>) <span class="k">DEFAULT</span> <span class="s">'CREATE'</span>;
+<span class="k">DECLARE</span> `OP2` <span class="kt">VARCHAR</span>(<span class="m">50</span>) <span class="k">DEFAULT</span> <span class="s">'DELETE'</span>;
+<span class="k">DECLARE</span> `OP3` <span class="kt">VARCHAR</span>(<span class="m">50</span>) <span class="k">DEFAULT</span> <span class="s">'UPDATE'</span>;
+<span class="k">DECLARE</span> `OP4` <span class="kt">VARCHAR</span>(<span class="m">50</span>) <span class="k">DEFAULT</span> <span class="s">'READ'</span>;
+<span class="c">-- TABELAS DECLARADAS A SERÃO OPERADAS</span>
+<span class="k">DECLARE</span> `TAB1` <span class="kt">VARCHAR</span>(<span class="m">50</span>) <span class="k">DEFAULT</span> <span class="s">'CLIENTE_FISICO'</span>;
+<span class="k">DECLARE</span> `TAB2` <span class="kt">VARCHAR</span>(<span class="m">50</span>) <span class="k">DEFAULT</span> <span class="s">'CLIENTE_JURIDICO'</span>;
+<span class="k">DECLARE</span> `TAB3` <span class="kt">VARCHAR</span>(<span class="m">50</span>) <span class="k">DEFAULT</span> <span class="s">'CLIENTES'</span>;
+
+
+
+<span class="k">DECLARE</span> exception <span class="kt">SMALLINT</span> <span class="k">DEFAULT</span> <span class="m">0</span>;
+<span class="k">DECLARE</span> CONTINUE HANDLER <span class="k">FOR</span> <span class="k">SQLEXCEPTION</span> <span class="k">SET</span> exception <span class="n">=</span> <span class="m">1</span>;
+
+<span class="c">-- INSERT DA TABELA FISICO</span>
+IF (`<span class="nv">@TABELA</span>` <span class="n">=</span> `TAB1`  <span class="k">AND</span> `<span class="nv">@OPERACAO</span>` <span class="n">=</span> `OP1` <span class="k">AND</span> `<span class="nv">@codCliente</span>` <span class="k">IS</span> <span class="k">NULL</span>) <span class="k">THEN</span>
+   <span class="k">BEGIN</span> <span class="c">-- B01</span>
+      IF ((`<span class="nv">@Nome</span>` <span class="n">&lt;&gt;</span> "") <span class="k">AND</span> (`<span class="nv">@Endereco</span>` <span class="n">&lt;&gt;</span> "") <span class="k">AND</span>(`<span class="nv">@CPF</span>` <span class="n">&lt;&gt;</span> ""))<span class="k">THEN</span>
+          <span class="k">BEGIN</span>
+             <span class="k">START</span> TRANSACTION;
+             <span class="k">INSERT INTO</span> Clientes <span class="k">VALUES</span>(<span class="k">NULL</span>,`<span class="nv">@Nome</span>`, `<span class="nv">@Endereco</span>`);
+                IF exception <span class="n">=</span> <span class="m">1</span> <span class="k">THEN</span>
+                   <span class="k">SELECT</span> <span class="s">'Erro ao inserir na tabela Cliente'</span> <span class="k">AS</span> Msg;
+                   <span class="k">ROLLBACK</span>;
+                <span class="k">ELSE</span>
+                   <span class="k">SELECT</span> <span class="k">DISTINCT</span> LAST_INSERT_ID() <span class="k">INTO</span> <span class="nv">@idClienteF</span> <span class="k">FROM</span> Clientes;
+                <span class="k">END</span> IF;
+                     IF exception <span class="n">=</span> <span class="m">1</span> <span class="k">THEN</span>
+                        <span class="k">SELECT</span> <span class="s">'Erro ao selecionar o ultimo ID inserido'</span> <span class="k">AS</span> Msg;
+                        <span class="k">ROLLBACK</span>;
+                     <span class="k">ELSE</span>
+                        <span class="k">INSERT INTO</span> Cliente_Fisico <span class="k">VALUES</span>(<span class="k">NULL</span>,<span class="nv">@idClienteF</span>,`<span class="nv">@CPF</span>`);
+                        <span class="k">SELECT</span> <span class="s">'Cadastro efetuado com sucesso'</span> <span class="k">AS</span> Msg;
+                        <span class="k">COMMIT</span>;
+                     <span class="k">END</span> IF;
+
+           <span class="k">END</span>;
+        <span class="k">ELSE</span>
+           <span class="k">SELECT</span> <span class="s">'Parametros necessários para realizar a operação'</span> <span class="k">AS</span> Msg;
+
+ <span class="k">END</span> IF;
+   <span class="k">END</span>; <span class="c">-- LIMITE FISICO</span>
+<span class="k">ELSE</span>
+<span class="c">-- INSERT DA TABELA JURIDICO</span>
+IF (`<span class="nv">@TABELA</span>` <span class="n">=</span> `TAB2`  <span class="k">AND</span> `<span class="nv">@OPERACAO</span>` <span class="n">=</span> `OP1` <span class="k">AND</span> `<span class="nv">@codCliente</span>` <span class="k">IS</span> <span class="k">NULL</span>) <span class="k">THEN</span>
+   <span class="k">BEGIN</span> <span class="c">-- B01</span>
+      IF ((`<span class="nv">@Nome</span>` <span class="n">&lt;&gt;</span> "") <span class="k">AND</span> (`<span class="nv">@Endereco</span>` <span class="n">&lt;&gt;</span> "") <span class="k">AND</span>(`<span class="nv">@CNPJ</span>` <span class="n">&lt;&gt;</span> ""))<span class="k">THEN</span>
+          <span class="k">BEGIN</span>
+             <span class="k">START</span> TRANSACTION;
+             <span class="k">INSERT INTO</span> Clientes <span class="k">VALUES</span>(<span class="k">NULL</span>,`<span class="nv">@Nome</span>`, `<span class="nv">@Endereco</span>`);
+                IF exception <span class="n">=</span> <span class="m">1</span> <span class="k">THEN</span>
+                   <span class="k">SELECT</span> <span class="s">'Erro ao inserir na tabela Cliente'</span> <span class="k">AS</span> Msg;
+                   <span class="k">ROLLBACK</span>;
+                <span class="k">ELSE</span>
+                   <span class="k">SELECT</span> <span class="k">DISTINCT</span> LAST_INSERT_ID() <span class="k">INTO</span> <span class="nv">@idClienteJ</span> <span class="k">FROM</span> Clientes;
+                <span class="k">END</span> IF;
+                     IF exception <span class="n">=</span> <span class="m">1</span> <span class="k">THEN</span>
+                        <span class="k">SELECT</span> <span class="s">'Erro ao selecionar o ultimo ID inserido'</span> <span class="k">AS</span> Msg;
+                        <span class="k">ROLLBACK</span>;
+                     <span class="k">ELSE</span>
+                        <span class="k">INSERT INTO</span> Cliente_Juridico <span class="k">VALUES</span>(<span class="k">NULL</span>,<span class="nv">@idClienteJ</span>,`<span class="nv">@CNPJ</span>`);
+                        <span class="k">SELECT</span> <span class="s">'Cadastro efetuado com sucesso'</span> <span class="k">AS</span> Msg;
+                        <span class="k">COMMIT</span>;
+                     <span class="k">END</span> IF;
+
+           <span class="k">END</span>;
+        <span class="k">ELSE</span>
+           <span class="k">SELECT</span> <span class="s">'Parametros necessários para realizar a operação'</span> <span class="k">AS</span> Msg;
+
+ <span class="k">END</span> IF;
+   <span class="k">END</span>;
+<span class="k">ELSE</span>
+<span class="c">-- UPDATE TABELA DE FISICO</span>
+IF (`<span class="nv">@TABELA</span>` <span class="n">=</span> `TAB1`  <span class="k">AND</span> `<span class="nv">@OPERACAO</span>` <span class="n">=</span> `OP3`) <span class="k">THEN</span>
+   <span class="k">BEGIN</span>
+<span class="k">UPDATE</span> Clientes <span class="k">SET</span> `Nome` <span class="n">=</span> `<span class="nv">@Nome</span>`, `Endereco` <span class="n">=</span> `<span class="nv">@Endereco</span>` <span class="k">WHERE</span> `codCliente` <span class="n">=</span> `<span class="nv">@codCliente</span>`;
+        IF exception <span class="n">=</span> <span class="m">1</span> <span class="k">THEN</span>
+            <span class="k">SELECT</span> <span class="s">'Erro ao atualizar tabela de Cliente'</span> <span class="k">AS</span> Msg;
+            <span class="k">ROLLBACK</span>;
+        <span class="k">END</span> IF;
+<span class="k">UPDATE</span> Cliente_Fisico <span class="k">SET</span> `CPF` <span class="n">=</span> `<span class="nv">@CPF</span>` <span class="k">WHERE</span> `codFisico` <span class="n">=</span> `<span class="nv">@codFisico</span>`;
+        IF exception <span class="n">=</span> <span class="m">1</span> <span class="k">THEN</span>
+            <span class="k">SELECT</span> <span class="s">'Erro ao atualizar tabela de Cliente Físico'</span> <span class="k">AS</span> Msg;
+            <span class="k">ROLLBACK</span>;
+        <span class="k">ELSE</span>
+            <span class="k">SELECT</span> <span class="s">'Atualização realizada com sucesso'</span> <span class="k">AS</span> Msg;
+
+       <span class="k">END</span> IF;
+<span class="k">END</span>;
+<span class="k">ELSE</span>
+<span class="c">-- UPDATE TABELA DE JURIDICO</span>
+IF (`<span class="nv">@TABELA</span>` <span class="n">=</span> `TAB2`  <span class="k">AND</span> `<span class="nv">@OPERACAO</span>` <span class="n">=</span> `OP3`) <span class="k">THEN</span>
+   <span class="k">BEGIN</span>
+<span class="k">UPDATE</span> Clientes <span class="k">SET</span> `Nome` <span class="n">=</span> `<span class="nv">@Nome</span>`, `Endereco` <span class="n">=</span> `<span class="nv">@Endereco</span>` <span class="k">WHERE</span> `codCliente` <span class="n">=</span> `<span class="nv">@codCliente</span>`;
+        IF exception <span class="n">=</span> <span class="m">1</span> <span class="k">THEN</span>
+            <span class="k">SELECT</span> <span class="s">'Erro ao atualizar tabela de Cliente'</span> <span class="k">AS</span> Msg;
+            <span class="k">ROLLBACK</span>;
+        <span class="k">END</span> IF;
+<span class="k">UPDATE</span> Cliente_Juridico <span class="k">SET</span> `CNPJ` <span class="n">=</span> `<span class="nv">@CNPJ</span>` <span class="k">WHERE</span> `codJuridico` <span class="n">=</span> `<span class="nv">@codJuridico</span>`;
+        IF exception <span class="n">=</span> <span class="m">1</span> <span class="k">THEN</span>
+            <span class="k">SELECT</span> <span class="s">'Erro ao atualizar tabela de Cliente Físico'</span> <span class="k">AS</span> Msg;
+            <span class="k">ROLLBACK</span>;
+        <span class="k">ELSE</span>
+            <span class="k">SELECT</span> <span class="s">'Atualização realizada com sucesso'</span> <span class="k">AS</span> Msg;
+
+       <span class="k">END</span> IF;
+
+<span class="k">END</span>;
+<span class="k">ELSE</span>
+<span class="c">-- DELETE TABELA DE FISICO</span>
+IF (`<span class="nv">@TABELA</span>` <span class="n">=</span> `TAB1`  <span class="k">AND</span> `<span class="nv">@OPERACAO</span>` <span class="n">=</span> `OP2`) <span class="k">THEN</span>
+   <span class="k">BEGIN</span>
+        <span class="k">DELETE</span> <span class="k">FROM</span> Clientes <span class="k">WHERE</span> `codCliente` <span class="n">=</span> `<span class="nv">@codCliente</span>`;
+        IF exception <span class="n">=</span> <span class="m">1</span> <span class="k">THEN</span>
+            <span class="k">SELECT</span> <span class="s">'Erro ao excluir o registro da tabela de Cliente'</span> <span class="k">AS</span> Msg;
+            <span class="k">ROLLBACK</span>;
+        <span class="k">ELSE</span>
+            <span class="k">SELECT</span> <span class="s">'Registro excluído da tabela de Cliente com sucesso'</span> <span class="k">AS</span> Msg;
+        <span class="k">END</span> IF;
+
+   <span class="k">END</span>;
+<span class="k">ELSE</span>
+<span class="c">-- DELETE TABELA DE JURIDICO</span>
+IF (`<span class="nv">@TABELA</span>` <span class="n">=</span> `TAB2`  <span class="k">AND</span> `<span class="nv">@OPERACAO</span>` <span class="n">=</span> `OP2`) <span class="k">THEN</span>
+   <span class="k">BEGIN</span>
+        <span class="k">DELETE</span> <span class="k">FROM</span> Clientes <span class="k">WHERE</span> `codCliente` <span class="n">=</span> `<span class="nv">@codCliente</span>`;
+        IF exception <span class="n">=</span> <span class="m">1</span> <span class="k">THEN</span>
+            <span class="k">SELECT</span> <span class="s">'Erro ao excluir o registro da tabela de Cliente'</span> <span class="k">AS</span> Msg;
+            <span class="k">ROLLBACK</span>;
+        <span class="k">ELSE</span>
+            <span class="k">SELECT</span> <span class="s">'Registro excluído da tabela de Cliente com sucesso'</span> <span class="k">AS</span> Msg;
+        <span class="k">END</span> IF;
+   <span class="k">END</span>;
+   <span class="k">ELSE</span>
+   <span class="c">-- SELECIONAR TODOS CLIENTES</span>
+IF (`<span class="nv">@TABELA</span>` <span class="n">=</span> `TAB3`  <span class="k">AND</span> `<span class="nv">@OPERACAO</span>` <span class="n">=</span> `OP4`) <span class="k">THEN</span>
+   <span class="k">BEGIN</span>
+        <span class="k">SELECT</span> <span class="n">*</span> <span class="k">FROM</span> TRANSACTIONS.View_Cliente_Fisico_Juridico;
+   <span class="k">END</span>;
+<span class="k">ELSE</span>
+<span class="k">SELECT</span> <span class="s">'Parametros necessários para realizar a operação'</span> <span class="k">AS</span> Msg;
+
+<span class="k">END</span> IF;
+
+<span class="k">END</span> IF;
+
+<span class="k">END</span> IF;
+
+<span class="k">END</span> IF;
+
+<span class="k">END</span> IF;
+
+<span class="k">END</span> IF;
+
+
+<span class="k">END</span> IF;
+
+<span class="k">END</span>$$</code></pre></figure><p>Na parte de criação (Create) de registros através dessa procedure, foi utilizado a função LAST_INSERT_ID() do MySQL, como temos uma herança de tabelas, essa função nos da uma opção de resgatar o ultimo registro inserido na tabela <code>Clientes</code>, pegando seu ID (Primary Key) e incluindo na tabela <code>Cliente Físico</code> ou <code>Cliente Jurídico</code> no campo de Foreign Key, dependendo de qual cliente você vai inserir, claro. Também pode-se perceber, foi declarado uma variável "exception" , com um valor default igual a 0 (zero), e atribuindo um SQLEXCEPTION com o valor de 1(um) caso de erro na transação, uma mensagem de exceção será disparada. O restante da procedure é basicamente implicado com lógicas de IF e ELSE.</p> <blockquote> <p> NOTA: Para relizar as transações com o procedure, utiliza-se o CALL no MySQL. Lembrando que todos os parâmetros que estão presente no procedure, devem ser especificados na execução da procedure com o CALL, mesmo esses parâmetros não tendo uma implicância significativa, eles devem ser carregados com **NULL **.</p> </blockquote> <h3 id="um-exemplo">Um exemplo:</h3> <figure class="highlight language-sql"><pre><code><span class="c">-- Criando um Cliente Físico</span>
+<span class="k">CALL</span> TRANSACTION_CLIENT (<span class="s">'CREATE'</span>,<span class="s">'CLIENTE_FISICO'</span>,<span class="k">null</span>,<span class="s">'William C. Canin'</span>,<span class="s">'Rua XYZ'</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="s">'01-234-567-89'</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>);
+<span class="c">-- Criando um Cliente Jurídico</span>
+<span class="k">CALL</span> TRANSACTION_CLIENT (<span class="s">'CREATE'</span>,<span class="s">'CLIENTE_JURIDICO'</span>,<span class="k">null</span>,<span class="s">'William C. Canin'</span>,<span class="s">'Rua YXZ'</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="s">'88-124-3697/15'</span>);
+<span class="c">-- Alterando um Cliente Físico</span>
+<span class="k">CALL</span> TRANSACTION_CLIENT (<span class="s">'UPDATE'</span>,<span class="s">'CLIENTE_FISICO'</span>,<span class="k">null</span>,<span class="s">'William C. Canin'</span>,<span class="s">'Rua ABC'</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="s">'01-234-567-89'</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>);
+<span class="c">-- Deletando um Cliente Físico</span>
+<span class="k">CALL</span> TRANSACTION_CLIENT (<span class="s">'DELETE'</span>,<span class="s">'CLIENTE_FISICO'</span>,<span class="m">1</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>);
+<span class="c">-- Selecionado todos os registros</span>
+<span class="k">CALL</span> TRANSACTION_CLIENT (<span class="s">'READ'</span>,<span class="s">'CLIENTES'</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>,<span class="k">null</span>);</code></pre></figure><p>Como podem ver, ao criar (CREATE) um registro com CALL, dependendo de ser cliente físico ou jurídicos, os campos preenchidos são distintos. Já na parte de remoção de registros (DELETE), precisa-se apenas especificar a chave primária da tabela <code>Clientes</code>, que o trigger que criamos, será responsável por remover os dados da tabela "filho". No CALL de selecionar (READ) os registros, apenas é necessário informar os parâmetros de operação e parâmetros da tabela a ser realizada a transação, já que utilizamos uma <code>VIEW</code> contendo todos os campos para a listagem completa.</p> <p>Bom, vou me despedindo por aqui, espero que você tenha entendido um pouco de transações com procedure através de tabelas com herança no MySQL. Um abraço. Morfei!</p> </div> <footer class="post-footer"> <div class="post-meta"> <div class="post-meta__item post-footer__tags"> <span class="post-meta__label">tags</span> <ul class="post-tags"> <li class="post-tags__item"> <a class="post-tags__link p-category" href="/blog/tags/database/"><span class="post-tags__hash" aria-hidden="true">#</span>database</a> </li><li class="post-tags__item"> <a class="post-tags__link p-category" href="/blog/tags/mysql/"><span class="post-tags__hash" aria-hidden="true">#</span>mysql</a> </li><li class="post-tags__item"> <a class="post-tags__link p-category" href="/blog/tags/plsql/"><span class="post-tags__hash" aria-hidden="true">#</span>plsql</a> </li><li class="post-tags__item"> <a class="post-tags__link p-category" href="/blog/tags/procedure/"><span class="post-tags__hash" aria-hidden="true">#</span>procedure</a> </li><li class="post-tags__item"> <a class="post-tags__link p-category" href="/blog/tags/trigger/"><span class="post-tags__hash" aria-hidden="true">#</span>trigger</a> </li> </ul> </div> </div> </footer> </div> <div class="post-end"><span>////&nbsp;fim da postagem&nbsp;////</span></div> <div id="giscus" class="row comments" data-theme-light="noborder_light" data-theme-dark="noborder_gray"> <h2 class="comments-title">[&nbsp;comentários&nbsp;]</h2> <div class="row comments-content"> <script src="https://giscus.app/client.js" data-repo="williamcanin/williamcanin.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnk0MDMyOTUzOQ==" data-repo-category="Comments" data-category-id="DIC_kwDOAmdhQ84CwLFu" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="noborder_light" data-lang="pt" crossorigin="anonymous" async=""></script> </div> </div> <div class="related-posts"> <h2 class="related-posts-title">[&nbsp;posts relacionados&nbsp;]</h2> <ul class="related-posts-list"> <li class="related-posts-list__item"> <time class="related-posts-list__meta" datetime="2018-08-28T08:23:33.000Z">28 Ago 2018</time> <span class="related-posts-list__entry"> <a class="related-posts-list__link" href="/blog/transacoes-no-banco-de-dados-atraves-do-shellscript/">Transações no banco de dados através do Shell script</a> </span> </li> </ul> </div> </article> </div> </main> </div> <a id="top-link" href="#top" class="top-link" aria-label="back to top">⇡</a> <footer class="footer"> <div class="wrap"> <div class="footer-wrapper"> <div class="footer-copyright"> © William C. Canin 2015– 2026 · <a href="/licenses/">Licenses</a> </div> <div class="footer-made-by"> Using the <a href="https://rawfeed.github.io/" target="_blank" rel="noopener noreferrer"> RAWFeed </a> theme for <a href="https://astro.build" target="_blank" rel="noopener noreferrer"> Astro </a> . </div> </div> <div class="footer-message"><p>Simplicity is a feature, not a bug.</p> </div> </div> </footer> <script src="/assets/vendors/bootstrap-5.2.3/js/bootstrap.bundle.min.js"></script> <script src="/assets/js/default.js"></script> <script src="/assets/vendors/fuse.min.js" defer=""></script> <script src="/assets/js/search.js" defer=""></script> <script src="/assets/js/blog.js" defer=""></script> <script src="/assets/js/toc.js"></script> </body></html>
